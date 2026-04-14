@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<html lang="kr"></html>
+<head>
+<meta charset="UTF-8">
+<title>Date 💕</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+h1 {
+    margin-top: 80px;
+    color: white;
+}
+
+/* GIF */
+img {
+    width: 220px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+/* BUTON GENEL */
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+/* EVET BUTONU */
+#yesBtn {
+    background: linear-gradient(270deg, #ff4d6d, #ff8fa3, #ff4d6d);
+    background-size: 600% 600%;
+    animation: gradientMove 3s ease infinite;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.6);
+}
+
+/* HAYIR BUTONU */
+#noBtn {
+    position: absolute;
+    background: black;
+    color: white;
+}
+
+/* HOVER */
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesBtn:hover {
+    transform: scale(1.2);
+}
+
+/* GRADIENT ANIMATION */
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* KALPLER */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-800px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text">가영오빠 데이트 할래??💕</h1>
+
+<img id="media" src="5da360c98b9af0ad709fe18606992229.jpg">
+
+<div id="buttons">
+    <button id="yesBtn" onclick="next()">응 💕</button>
+    <button id="noBtn" onmouseover="runAway()">아니 😈</button>
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+    step++;
+
+    // EVET BUTONU BÜYÜR 😏
+    let yesBtn = document.getElementById("yesBtn");
+    if (yesBtn) {
+        let size = 20 + step * 5;
+        yesBtn.style.fontSize = size + "px";
+    }
+
+    if (step === 1) {
+        change("언제 갈래요?? ✨ 🌙 ",
+        "Dyr3ce9WoAAOahu.jpg");
+        hearts();
+
+        setButtons(`
+            <button onclick="next()">주말✨</button>
+            <button onclick="next()">다음주✨</button>
+            <button onclick="next()">4월25일✨</button>
+        `);
+    }
+
+    else if (step === 2) {
+        change("뭐 먹을래요?? 😋",
+        "images.jpeg");
+
+
+        setButtons(`
+            <button onclick="next()">양식 🍕</button>
+            <button onclick="next()">일식 아님 한식 🍣</button>
+            <button onclick="next()">디저트 🍰</button>
+        `);
+    }
+
+    else if (step === 3) {
+        change("제일 중요한 질문: 누구랑 갈래용?? 😉",
+        "e4b3052999393732b1b0eabb259871f7.jpg");
+
+        setButtons(`
+            <button onclick="next()"> 단영히 우리미나 😎</button>
+            <button id="noBtn" onmouseover="runAway()"> 다른 여자😈</button>
+        `);
+    }
+
+    else if (step === 4) {
+        change("날 선택 할지 알고 있었음😏💖 재미있게 데이트 합시다!!",
+        "Dyr3ce-X4AALRbE.jpg");
+        hearts();
+    }
+
+    else if (step === 5) {
+        change("감사합니다 김가영님 💖",
+        "KakaoTalk_Photo_2026-04-15-00-21-16.jpeg");
+        setButtons("");
+    }
+}
+
+function change(text, img) {
+    document.getElementById("text").innerText = text;
+    document.getElementById("media").src = img;
+}
+
+function setButtons(html) {
+    document.getElementById("buttons").innerHTML = html;
+}
+
+function runAway() {
+    const btn = document.getElementById("noBtn");
+    if (!btn) return;
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function hearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.top = "100%";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
